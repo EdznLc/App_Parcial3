@@ -31,7 +31,7 @@ const Footer = () => {
         <div className="footer__container">
           <div className="footer_left">
             <div className="footer_logo_container">
-              <img src={logo} alt="" Z />
+              <img src={logo} alt="" />
             </div>
 
             <p>1418 River Drive, Suite 35 Cottonhall, CA 9622 United States</p>

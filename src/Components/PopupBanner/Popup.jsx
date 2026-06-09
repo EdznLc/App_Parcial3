@@ -6,12 +6,29 @@ import popupImg from "../../Assets/newsletter-popup.jpg";
 const Popup = () => {
   const [showPopup, setShowPopup] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
+  const [email, setEmail] = useState("");
 
   const handleClose = () => {
     setFadeOut(true);
     setTimeout(() => {
       setShowPopup(false);
     }, 300);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmedEmail = email.trim();
+
+    if (trimmedEmail === "") {
+      console.error("Falta ingresar el correo electrónico.");
+      console.info("Ejemplo de correo: usuario@example.com");
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      console.error("El correo electrónico ingresado es incorrecto.");
+    } else {
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      console.log(`Correo registrado: ${trimmedEmail} a las ${time}`);
+    }
   };
 
   return (
@@ -30,8 +47,13 @@ const Popup = () => {
               Be the first to get the latest news about trends, promotions, and
               much more!
             </p>
-            <form>
-              <input type="email" placeholder="Your email address" required />
+            <form onSubmit={handleSubmit} noValidate>
+              <input
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
               <button type="submit">JOIN</button>
             </form>
           </div>
